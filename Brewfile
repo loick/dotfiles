@@ -23,7 +23,8 @@ cask "vlc"
 cask "font-fira-code-nerd-font"
 # Self-updates via its own updater, so Homebrew's recorded version drifts behind
 # the app on disk and a plain upgrade aborts on the existing bundle; force overwrites it.
-cask "cleanshot", args: { force: true }
+# Pinned to 4.8.11 via casks/cleanshot.rb.
+cask "loki/local/cleanshot", args: { force: true }
 cask "shottr"
 cask "linearmouse"
 cask "ghostty"

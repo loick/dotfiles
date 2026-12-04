@@ -62,6 +62,12 @@ grep '^tap "' "$(pwd)/Brewfile" | sed 's/^tap "//; s/".*//' | while read -r tap;
   brew tap "$tap" >/dev/null 2>&1 && brew trust --tap "$tap"
 done
 
+# Casks pinned to a specific version live in casks/; serve them from a local tap.
+brew tap-new --no-git loki/local >/dev/null 2>&1 || true
+mkdir -p "$(brew --repository loki/local)/Casks"
+cp "$(pwd)"/casks/*.rb "$(brew --repository loki/local)/Casks/"
+brew trust --tap loki/local
+
 brew bundle install --file "$(pwd)/Brewfile"
 brew update
 brew upgrade
