@@ -101,6 +101,14 @@ else
 fi
 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+# Orca
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+# Settings live in Orca's SQLite profile, not a file: they are merged in, not
+# linked. Save changes back with `python3 orca/orca.py export`.
+python3 "$(pwd)/orca/orca.py" import
+
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 # Raycast
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
