@@ -43,16 +43,8 @@ keybind = shift+enter=text:\n
 keybind = cmd+shift+left=text:\x1byl
 keybind = cmd+shift+right=text:\x1byr
 
-# Make Cmd+V paste images (e.g. a Shottr capture) into a TUI. A terminal paste
-# only writes text bytes into the pty, and an image clipboard has no text
-# representation, so a plain paste sends nothing. Claude Code reads the macOS
-# clipboard itself, binds that to Ctrl+V, and falls back to pasting clipboard
-# text when there is no image -- so emitting its byte (0x16) covers both cases.
-# The remap has to happen here: Claude Code refuses to bind cmd+v, reserving it
-# as the macOS system paste. Zsh binds ^V to a pbpaste widget (see zsh/.zshrc)
-# so pasting at the prompt keeps working; Cmd+Shift+V stays a plain terminal
-# paste for TUIs that treat 0x16 as literal-insert (vim, less).
-keybind = cmd+v=text:\x16
+# Paste text in Ghostty; forward Cmd+V to the TUI when no text is available.
+keybind = performable:cmd+v=paste_from_clipboard
 keybind = cmd+shift+v=paste_from_clipboard
 
 # --- Performance ---
