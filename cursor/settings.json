@@ -43,4 +43,6 @@
   "window.autoDetectColorScheme": false,
   "playwright.showTrace": false,
   "explorer.confirmDelete": false,
+  "cursor.composer.queueMessageDefaultBehavior": "steer",
+  "cursor.composer.queueManualSendBehavior2": "steer",
 }
