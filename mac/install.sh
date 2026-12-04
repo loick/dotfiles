@@ -45,3 +45,9 @@ echo "✔ Screenshots saved to ~/Desktop/screenshots"
 
 defaults write NSGlobalDomain AppleKeyboardUIMode -int 2
 echo "✔ Full keyboard navigation enabled (arrow keys in Mission Control, Tab in dialogs)"
+
+# An overnight auto-install can end the session, which stops launchd agents until the next login.
+# Downloads and security responses stay on, so updates are ready to install by hand.
+sudo defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates -bool false
+sudo defaults write /Library/Preferences/com.apple.commerce AutoUpdate -bool false
+echo "✔ macOS and App Store updates no longer install automatically"
