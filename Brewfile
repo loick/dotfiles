@@ -26,6 +26,7 @@ cask "font-fira-code-nerd-font"
 # Pinned to 4.8.11 via casks/cleanshot.rb.
 cask "loki/local/cleanshot", args: { force: true }
 cask "shottr"
+cask "superwhisper"
 cask "linearmouse"
 cask "ghostty"
 # Mesh VPN; the GUI app cask is "tailscale-app" ("tailscale" is a CLI-only formula)
