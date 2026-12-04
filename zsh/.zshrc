@@ -67,10 +67,6 @@ bindkey -M shift-select '^[yr' shift-select::end-of-line
 source ~/.config/zsh/aliases.zsh
 source ~/.config/zsh/env.zsh
 
-# Apps
-function cursor {
-  open -a "/Applications/Cursor.app" "$@"
-}
 export CLAUDE_CODE_EXECUTABLE="/opt/homebrew/bin/claude"
 eval "$(mise activate zsh)"
 eval "$(starship init zsh)"
