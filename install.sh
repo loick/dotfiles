@@ -77,7 +77,7 @@ brew upgrade
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
 gh config set git_protocol ssh
-gh config set editor "cursor --wait"
+gh config set editor "zed --wait"
 echo "✔ gh configured"
 
 mkdir -p ~/.config

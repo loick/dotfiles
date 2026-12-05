@@ -1,6 +1,6 @@
 [core]
   pager = delta
-  editor = cursor --wait
+  editor = zed --wait
   excludesfile = ~/.config/git/.gitignore
 
 [interactive]
