@@ -15,7 +15,6 @@
     "catppuccin-icons": true,
     "oxc": true,
     "tsgo": true,
-    "prisma": true,
     "env": true,
     "toml": true,
     "dockerfile": true
