@@ -1,0 +1,69 @@
+// Zed user settings. Project-specific tooling (linter/formatter config paths,
+// Tailwind entrypoints) belongs in each repo's .zed/settings.json.
+{
+  "base_keymap": "Cursor",
+  "disable_ai": true,
+  "telemetry": { "metrics": false },
+  "theme": {
+    "mode": "dark",
+    "dark": "Catppuccin Mocha",
+    "light": "Catppuccin Latte"
+  },
+  "icon_theme": "Catppuccin Frappé",
+  "auto_install_extensions": {
+    "catppuccin": true,
+    "catppuccin-icons": true,
+    "oxc": true,
+    "tsgo": true,
+    "prisma": true,
+    "env": true,
+    "toml": true,
+    "dockerfile": true
+  },
+
+  // Zed's defaults plus build output and dependencies: without these it indexes
+  // every node_modules entry of a pnpm monorepo (millions of files).
+  "file_scan_exclusions": [
+    "**/.git", "**/.svn", "**/.hg", "**/.jj", "**/.sl", "**/.repo", "**/CVS",
+    "**/.DS_Store", "**/Thumbs.db", "**/.classpath", "**/.settings",
+    "**/node_modules", "**/dist", "**/.turbo", "**/.next", "**/.expo", "**/coverage"
+  ],
+  "project_panel": { "dock": "left", "auto_fold_dirs": false },
+
+  "format_on_save": "on",
+  "remove_trailing_whitespace_on_save": true,
+  "ensure_final_newline_on_save": true,
+  "scroll_beyond_last_line": "off",
+  "use_smartcase_search": true,
+  "colorize_brackets": true,
+  "auto_signature_help": true,
+  "diagnostics": { "inline": { "enabled": true } },
+  "tabs": { "git_status": true },
+
+  // TypeScript 7 native server first; vtsls answers what it doesn't support yet.
+  "languages": {
+    "TypeScript": {
+      "language_servers": ["typescript-ls", "vtsls", "!typescript-language-server", "..."]
+    },
+    "TSX": {
+      "language_servers": ["typescript-ls", "vtsls", "!typescript-language-server", "..."]
+    },
+    "JavaScript": {
+      "language_servers": ["typescript-ls", "vtsls", "!typescript-language-server", "..."]
+    }
+  },
+  "lsp": {
+    "vtsls": {
+      "settings": {
+        "typescript": {
+          "preferences": { "quoteStyle": "single" },
+          "updateImportsOnFileMove": { "enabled": "never" }
+        },
+        "javascript": {
+          "preferences": { "quoteStyle": "single" },
+          "updateImportsOnFileMove": { "enabled": "never" }
+        }
+      }
+    }
+  }
+}

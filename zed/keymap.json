@@ -1,0 +1,8 @@
+// Overrides on top of base_keymap "Cursor".
+[
+  {
+    "bindings": {
+      "alt-cmd-s": "workspace::ToggleLeftDock"
+    }
+  }
+]

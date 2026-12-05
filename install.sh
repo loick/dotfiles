@@ -88,6 +88,12 @@ mkdir -p ~/.config/ghostty
 ln -Fs "$(pwd)/ghostty/config" ~/.config/ghostty/config
 echo "✔ Ghostty config linked"
 
+# Zed
+mkdir -p ~/.config/zed
+ln -Fs "$(pwd)/zed/settings.json" ~/.config/zed/settings.json
+ln -Fs "$(pwd)/zed/keymap.json"   ~/.config/zed/keymap.json
+echo "✔ Zed config linked"
+
 mkdir -p ~/Library/Application\ Support/Cursor/User
 ln -Fs "$(pwd)/cursor/settings.json"    ~/Library/Application\ Support/Cursor/User/settings.json
 ln -Fs "$(pwd)/cursor/keybindings.json" ~/Library/Application\ Support/Cursor/User/keybindings.json
