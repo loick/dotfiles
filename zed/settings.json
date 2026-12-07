@@ -39,16 +39,15 @@
   "diagnostics": { "inline": { "enabled": true } },
   "tabs": { "git_status": true },
 
-  // TypeScript 7 native server first; vtsls answers what it doesn't support yet.
   "languages": {
     "TypeScript": {
-      "language_servers": ["typescript-ls", "vtsls", "!typescript-language-server", "..."]
+      "language_servers": ["typescript-ls", "!vtsls", "!typescript-language-server", "..."]
     },
     "TSX": {
-      "language_servers": ["typescript-ls", "vtsls", "!typescript-language-server", "..."]
+      "language_servers": ["typescript-ls", "!vtsls", "!typescript-language-server", "..."]
     },
     "JavaScript": {
-      "language_servers": ["typescript-ls", "vtsls", "!typescript-language-server", "..."]
+      "language_servers": ["typescript-ls", "!vtsls", "!typescript-language-server", "..."]
     }
   },
   "lsp": {
