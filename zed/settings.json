@@ -1,6 +1,7 @@
 // Zed user settings. Project-specific tooling (linter/formatter config paths,
 // Tailwind entrypoints) belongs in each repo's .zed/settings.json.
 {
+  "cli_default_open_behavior": "existing_window",
   "base_keymap": "Cursor",
   "disable_ai": true,
   "telemetry": { "metrics": false },
