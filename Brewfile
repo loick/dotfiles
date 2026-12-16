@@ -51,6 +51,7 @@ cask "calibre"
 # OpenAI's terminal coding agent (shadowed by the zsh alias to ChatGPT.app's own codex)
 cask "codex"
 cask "codexbar"
+cask "t3-code"
 # Fix light & sound management with Mac + external monitor
 cask "displaybuddy"
 cask "plex-media-server"
