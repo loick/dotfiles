@@ -109,6 +109,19 @@ fi
 # linked. Save changes back with `python3 orca/orca.py export`.
 python3 "$(pwd)/orca/orca.py" import
 
+# T3 Code — merge portable preferences, keeping accounts and machine state local.
+t3_data="$HOME/.t3/userdata"
+mkdir -p "$t3_data" || exit 1
+for name in settings.json client-settings.json keybindings.json; do
+  target="$t3_data/$name"
+  temp=$(mktemp "$target.XXXXXX") || exit 1
+  if [ -f "$target" ] && [ "$name" != keybindings.json ]; then
+    jq -s '.[0] * .[1]' "$target" "t3/$name" > "$temp"
+  else
+    cp "t3/$name" "$temp"
+  fi && mv "$temp" "$target" || { rm -f "$temp"; exit 1; }
+done
+
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 # Raycast
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

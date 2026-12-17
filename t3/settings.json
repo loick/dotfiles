@@ -1,0 +1,12 @@
+{
+  "branchNamePrefix": "loick",
+  "idleCompaction": "onReturn",
+  "storageCleanup": {
+    "worktreeAfterDays": null,
+    "worktreeKeepWhen": "any-local-files",
+    "worktreeOnDelete": false,
+    "worktreeOnMerge": true,
+    "worktreeSettledAfterDays": null,
+    "worktreeUnchanged": false
+  }
+}
