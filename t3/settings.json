@@ -1,6 +1,18 @@
 {
   "branchNamePrefix": "loick",
   "idleCompaction": "onReturn",
+  "projectSettingsFolded": true,
+  "providerDisplayNamesMigrated": true,
+  "providerInstances": {
+    "claudeAgent": {
+      "driver": "claudeAgent",
+      "usageAccess": "allowed"
+    },
+    "codex": {
+      "driver": "codex",
+      "usageAccess": "allowed"
+    }
+  },
   "storageCleanup": {
     "worktreeAfterDays": null,
     "worktreeKeepWhen": "any-local-files",

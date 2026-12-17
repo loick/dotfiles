@@ -62,11 +62,6 @@
     "when": "terminalFocus"
   },
   {
-    "command": "composer.dictation",
-    "key": "mod+shift+d",
-    "when": "!terminalFocus"
-  },
-  {
     "command": "terminal.new",
     "key": "mod+n",
     "when": "terminalFocus"
