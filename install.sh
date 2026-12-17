@@ -135,6 +135,7 @@ for name in settings.json client-settings.json keybindings.json; do
   fi
   ln -sfn "$source_file" "$target" || exit 1
 done
+echo "✔ T3 Code config linked"
 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 # Raycast
