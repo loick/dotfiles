@@ -109,17 +109,31 @@ fi
 # linked. Save changes back with `python3 orca/orca.py export`.
 python3 "$(pwd)/orca/orca.py" import
 
-# T3 Code — merge portable preferences, keeping accounts and machine state local.
+# T3 Code writes directly to these files. Review local provider data before committing.
 t3_data="$HOME/.t3/userdata"
 mkdir -p "$t3_data" || exit 1
+t3_backup=
 for name in settings.json client-settings.json keybindings.json; do
+  source_file="$(pwd)/t3/$name"
   target="$t3_data/$name"
-  temp=$(mktemp "$target.XXXXXX") || exit 1
-  if [ -f "$target" ] && [ "$name" != keybindings.json ]; then
-    jq -s '.[0] * .[1]' "$target" "t3/$name" > "$temp"
-  else
-    cp "t3/$name" "$temp"
-  fi && mv "$temp" "$target" || { rm -f "$temp"; exit 1; }
+  [ -f "$source_file" ] || exit 1
+  if [ -L "$target" ] && [ "$(readlink "$target")" = "$source_file" ]; then
+    continue
+  fi
+  if [ -e "$target" ] || [ -L "$target" ]; then
+    [ -f "$target" ] || [ -L "$target" ] || exit 1
+    if [ -z "$t3_backup" ]; then
+      t3_backup=$(mktemp -d "$HOME/.t3/backup.XXXXXX") || exit 1
+    fi
+    cp -Pp "$target" "$t3_backup/$name" || exit 1
+    # Keep local settings absent from the repository during the first migration.
+    if [ -f "$target" ] && [ "$name" != keybindings.json ]; then
+      temp=$(mktemp "$t3_backup/merged.XXXXXX") || exit 1
+      jq -s '.[0] * .[1]' "$target" "$source_file" > "$temp" &&
+        mv "$temp" "$source_file" || exit 1
+    fi
+  fi
+  ln -sfn "$source_file" "$target" || exit 1
 done
 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
