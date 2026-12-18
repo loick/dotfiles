@@ -111,6 +111,7 @@ fi
 python3 "$(pwd)/orca/orca.py" import
 
 # T3 Code writes directly to these files. Review local provider data before committing.
+sh t3/setup-filter.sh || exit 1
 t3_data="$HOME/.t3/userdata"
 mkdir -p "$t3_data" || exit 1
 t3_backup=

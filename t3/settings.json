@@ -1,14 +1,10 @@
 {
+  "branchNamePrefix": "loick",
   "defaultAutoPull": true,
-  "storageCleanup": {
-    "worktreeKeepWhen": "any-local-files",
-    "worktreeOnMerge": true
-  },
-  "projectSettingsFolded": true,
-  "providerDisplayNamesMigrated": true,
   "githubStarPromptDismissed": true,
   "idleCompaction": "onReturn",
-  "branchNamePrefix": "loick",
+  "projectSettingsFolded": true,
+  "providerDisplayNamesMigrated": true,
   "providerInstances": {
     "claudeAgent": {
       "driver": "claudeAgent",
@@ -18,5 +14,9 @@
       "driver": "codex",
       "usageAccess": "allowed"
     }
+  },
+  "storageCleanup": {
+    "worktreeKeepWhen": "any-local-files",
+    "worktreeOnMerge": true
   }
 }
