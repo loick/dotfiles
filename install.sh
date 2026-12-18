@@ -18,6 +18,7 @@ fi
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
 ln -Fs "$(pwd)/zsh/.zshrc" ~/.zshrc
+ln -Fs "$(pwd)/zsh/.zshenv" ~/.zshenv
 
 mkdir -p ~/.config/zsh
 ln -Fs "$(pwd)/zsh/aliases.zsh" ~/.config/zsh/aliases.zsh
