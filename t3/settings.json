@@ -4,6 +4,45 @@
   "githubStarPromptDismissed": true,
   "idleCompaction": "onReturn",
   "projectSettingsFolded": true,
+  "projectSettingsOverrides": {
+    "a09b246a-da3b-4063-845b-91f7a90e6610": {
+      "mcpServers": {
+        "cloudflare_analytics": {
+          "enabled": true,
+          "transport": {
+            "args": [
+              "/Users/loki/.local/share/tbs-cf-analytics/server.mjs"
+            ],
+            "command": "/Users/loki/.local/share/mise/installs/node/24.14.1/bin/node",
+            "env": [],
+            "type": "stdio"
+          }
+        },
+        "gsc": {
+          "enabled": true,
+          "transport": {
+            "args": [
+              "/Users/loki/.local/share/tbs-gsc/node_modules/mcp-server-gsc/dist/index.js"
+            ],
+            "command": "/Users/loki/.local/share/mise/installs/node/24.14.1/bin/node",
+            "env": [
+              {
+                "name": "GOOGLE_APPLICATION_CREDENTIALS",
+                "sensitive": false,
+                "value": "/Users/loki/.local/share/tbs-gsc/oauth.json"
+              },
+              {
+                "name": "GSC_ALLOW_WRITE",
+                "sensitive": false,
+                "value": "false"
+              }
+            ],
+            "type": "stdio"
+          }
+        }
+      }
+    }
+  },
   "providerDisplayNamesMigrated": true,
   "providerInstances": {
     "claudeAgent": {
