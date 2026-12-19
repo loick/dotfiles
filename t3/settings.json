@@ -1,6 +1,7 @@
 {
   "branchNamePrefix": "loick",
   "defaultAutoPull": true,
+  "defaultThreadEnvMode": "worktree",
   "githubStarPromptDismissed": true,
   "idleCompaction": "onReturn",
   "projectSettingsFolded": true,
