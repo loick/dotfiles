@@ -1,5 +1,13 @@
 #!/bin/sh
 
+# Permanent links must survive removal of a temporary worktree.
+cd "$(dirname "$0")" || exit 1
+common=$(git rev-parse --path-format=absolute --git-common-dir) || exit 1
+if [ "$common" != "$(pwd -P)/.git" ]; then
+  echo "Run the installer from the primary checkout at ${common%/.git}" >&2
+  exit 1
+fi
+
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 # Env
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
