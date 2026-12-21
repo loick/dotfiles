@@ -81,6 +81,9 @@ brew bundle install --file "$(pwd)/Brewfile"
 brew update
 brew upgrade
 
+# Capacitor plugins request a Java 21 toolchain even when Android Studio ships a newer JDK.
+mise install java@temurin-21 || exit 1
+
 # Android Gradle Plugin 9.4 defaults to Build Tools 36 even for API 37.
 android --no-metrics --sdk="${ANDROID_HOME:-$HOME/Library/Android/sdk}" sdk install \
   platform-tools platforms/android-37.0 build-tools/36.0.0 || exit 1

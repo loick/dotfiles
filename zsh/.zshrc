@@ -16,8 +16,8 @@ export PATH=/usr/local/bin:$PATH
 # Android
 export ANDROID_HOME="${ANDROID_HOME:-$HOME/Library/Android/sdk}"
 export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
-if [[ -z "$JAVA_HOME" && -x "/Applications/Android Studio.app/Contents/jbr/Contents/Home/bin/java" ]]; then
-  export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
+if [[ -z "$JAVA_HOME" && -x "${MISE_DATA_DIR:-$HOME/.local/share/mise}/installs/java/temurin-21/bin/java" ]]; then
+  export JAVA_HOME="${MISE_DATA_DIR:-$HOME/.local/share/mise}/installs/java/temurin-21"
   export PATH="$JAVA_HOME/bin:$PATH"
 fi
 

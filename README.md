@@ -10,10 +10,10 @@ cd dotfiles
 
 ## Android
 
-The installer sets up Android Studio, the Android CLI and the SDK for a physical
-device. Review the [Android SDK terms](https://developer.android.com/studio/terms)
-before running it. Open a new terminal to use Android Studio's JDK unless you
-already set `JAVA_HOME`.
+Review the [Android SDK terms](https://developer.android.com/studio/terms) before
+running the installer. It sets up Android Studio, the Android CLI and the SDK.
+It also installs Temurin JDK 21 with mise. New terminals use JDK 21 unless
+you already set `JAVA_HOME`.
 
 Enable USB debugging on the phone, connect it via USB and run `adb devices`.
 Authorize the Mac on the phone, then run `adb devices` again to check for `device`.
