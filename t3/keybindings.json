@@ -1,5 +1,15 @@
 [
   {
+    "command": "thread.next",
+    "key": "ctrl+tab",
+    "when": "isDesktop"
+  },
+  {
+    "command": "thread.previous",
+    "key": "ctrl+shift+tab",
+    "when": "isDesktop"
+  },
+  {
     "command": "composer.dictation",
     "key": "mod+shift+d",
     "when": "!terminalFocus"

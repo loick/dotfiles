@@ -6,8 +6,46 @@
   "idleCompaction": "onReturn",
   "projectSettingsFolded": true,
   "projectSettingsOverrides": {
+    "2ec24226-d01c-4d6f-991e-c8a411c1d2a8": {
+      "mcpServers": {
+        "posthog": {
+          "enabled": true,
+          "transport": {
+            "headers": [
+              {
+                "name": "x-posthog-project-id",
+                "sensitive": false,
+                "value": "140332"
+              }
+            ],
+            "type": "http",
+            "url": "https://mcp.posthog.com/mcp"
+          }
+        }
+      }
+    },
     "a09b246a-da3b-4063-845b-91f7a90e6610": {
       "mcpServers": {
+        "buffer": {
+          "enabled": true,
+          "transport": {
+            "args": [
+              "-c",
+              "export MCP_REMOTE_CONFIG_DIR=\"$HOME/.local/share/tbs-buffer/auth\"; exec npx --yes mcp-remote@0.19.0 \"$@\"",
+              "buffer",
+              "https://mcp.buffer.com/mcp",
+              "--host",
+              "127.0.0.1",
+              "--auth-timeout",
+              "600",
+              "--static-oauth-client-metadata",
+              "{\"scope\":\"account:read posts:read posts:write offline_access\",\"client_name\":\"The Basketball Scores - Buffer\"}"
+            ],
+            "command": "sh",
+            "env": [],
+            "type": "stdio"
+          }
+        },
         "cloudflare_analytics": {
           "enabled": true,
           "transport": {
@@ -30,7 +68,7 @@
               {
                 "name": "GOOGLE_APPLICATION_CREDENTIALS",
                 "sensitive": false,
-                "value": "/Users/loki/.local/share/tbs-gsc/oauth.json"
+                "value": "/Users/loki/.local/share/tbs-gsc/key.json"
               },
               {
                 "name": "GSC_ALLOW_WRITE",
@@ -39,6 +77,24 @@
               }
             ],
             "type": "stdio"
+          }
+        }
+      }
+    },
+    "bfe77edd-1785-4768-a897-95d9bb77220b": {
+      "mcpServers": {
+        "posthog": {
+          "enabled": true,
+          "transport": {
+            "headers": [
+              {
+                "name": "x-posthog-project-id",
+                "sensitive": false,
+                "value": "92464"
+              }
+            ],
+            "type": "http",
+            "url": "https://mcp.posthog.com/mcp"
           }
         }
       }
@@ -57,6 +113,7 @@
   },
   "storageCleanup": {
     "worktreeKeepWhen": "any-local-files",
-    "worktreeOnMerge": true
+    "worktreeOnMerge": true,
+    "worktreeSettledAfterDays": 2
   }
 }
