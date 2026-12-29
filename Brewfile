@@ -14,6 +14,7 @@ brew "eza"
 brew "rtk"
 brew "mole"
 brew "ollama"
+brew "hermes-agent"
 
 # Applications
 cask "google-chrome"
