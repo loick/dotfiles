@@ -1,5 +1,7 @@
 {
   "branchNamePrefix": "loick",
+  "defaultAppearance": "dark",
+  "defaultAppearanceSetAt": "2027-01-01T12:25:27.104Z",
   "defaultAutoPull": true,
   "defaultThreadEnvMode": "worktree",
   "githubStarPromptDismissed": true,
